@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORIA SCOLAIRE</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #F4F7FA; color: #102B46; }
+    header { background: #102B46; color: #fff; padding: 16px; border-bottom: 4px solid #D5B66F; }
+    .slogan { color: #D5B66F; margin: 4px 0 0; font-size: 0.9rem; }
+    .box { max-width: 900px; margin: 16px auto; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid #DCE4EC; }
+    button { background: #258C88; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; margin: 4px 4px 4px 0; font-weight: 600; }
+    select { padding: 7px 10px; border-radius: 6px; border: 1px solid #DCE4EC; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0;font-size:1.25rem;">ORIA SCOLAIRE</h1>
+    <p class="slogan">L’éducation au cœur de l’innovation.</p>
+  </header>
+
+  <div class="box">
+    <label>Rôle :
+      <select id="role" onchange="showRole()">
+        <option value="Administrateur">Administrateur</option>
+        <option value="Enseignant">Enseignant</option>
+        <option value="Parent">Parent (2 enfants)</option>
+        <option value="Élève">Élève</option>
+      </select>
+    </label>
+    <div>
+      <button onclick="showSection('Élèves & Classes')">Élèves & Classes</button>
+      <button onclick="showSection('Notes')">Notes</button>
+      <button onclick="showSection('Bulletins')">Bulletins</button>
+      <button onclick="showSection('Présences')">Présences</button>
+      <button onclick="showSection('Annonces')">Annonces</button>
+    </div>
+    <p id="info" style="margin-top:12px;"><strong>Administrateur</strong> — Élèves & Classes (CS Les Palmiers, RDC - données fictives).</p>
+  </div>
+
+  <script>
+    let currentSection = "Élèves & Classes";
+    function showSection(sec) {
+      currentSection = sec;
+      showRole();
+    }
+    function showRole() {
+      const r = document.getElementById("role").value;
+      document.getElementById("info").innerHTML = "<strong>" + r + "</strong> — " + currentSection + " (CS Les Palmiers, RDC - données fictives).";
+    }
+  </script>
+</body>
+</html>
